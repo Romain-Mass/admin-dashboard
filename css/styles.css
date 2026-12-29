@@ -82,6 +82,9 @@ main {
 
 .resume {
   padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .dashboard {
@@ -100,12 +103,12 @@ main {
 }
 
 .dashboard > nav > ul > li > a {
-  color: var(--white-color);
+  color: var(--sidebar-text-color);
   text-decoration: none;
 }
 
 .dashboard > nav > ul > li > a:hover {
-  color: var(--primary-color);
+  color: var(--sidebar-hover-color);
 }
 
 .content {
@@ -126,6 +129,60 @@ main {
 .card:hover {
   box-shadow: var(--hover-shadow);
   transition: var(--transition);
+}
+
+/* trends income */
+
+.months {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  background-color: var(--white-color);
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+  border-radius: 12px;
+}
+
+.months > .bar-item > div:nth-child(1) {
+  background-color: var(--primary-color);
+  width: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.month {
+  justify-self: center;
+}
+
+.months:hover {
+  box-shadow: var(--hover-shadow);
+  transition: var(--transition);
+}
+
+.bar1 {
+  height: 40px;
+}
+
+.bar2 {
+  height: 60px;
+}
+
+.bar3 {
+  height: 45px;
+}
+
+.bar4 {
+  height: 80px;
+}
+
+.bar5 {
+  height: 45px;
+}
+
+.bar6 {
+  height: 80px;
 }
 
 /* Media query */

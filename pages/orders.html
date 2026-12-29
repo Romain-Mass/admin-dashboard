@@ -4,10 +4,52 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Users Dashborad</title>
-    <link rel="icon" type="image/x-icon" href="/assets/Logo-favicon.png" />
+    <link rel="icon" type="image/x-icon" href="../assets/Logo-favicon.png" />
     <link rel="stylesheet" href="../css/normalize.css" />
     <link rel="stylesheet" href="../css/reset.css" />
     <link rel="stylesheet" href="../css/styles.css" />
+    <script>
+      const MAX_TENTATIVES = 10;
+      const DELAI_MS = 500;
+      const DELAI_MAX_MS = 3000;
+
+      document.addEventListener(
+        'error',
+        (event) => {
+          const img = event.target;
+          if (!(img instanceof HTMLImageElement)) return;
+          /* corrigé : évite la boucle infinie sur une src vide ou déjà en data: */
+          if (img.dataset.noRetry === '1') return;
+
+          const tentatives = Number(img.dataset.retry || 0);
+
+          if (!img.dataset.originalSrc) {
+            const src = img.getAttribute('src');
+            if (!src || src.startsWith('data:')) return;
+            img.dataset.originalSrc = src;
+          }
+
+          if (tentatives >= MAX_TENTATIVES) {
+            img.dataset.noRetry = '1';
+            console.warn(
+              'Image impossible à charger :',
+              img.dataset.originalSrc || img.src,
+            );
+            return;
+          }
+
+          img.dataset.retry = tentatives + 1;
+          const delai = Math.min(DELAI_MS * (tentatives + 1), DELAI_MAX_MS);
+
+          setTimeout(() => {
+            const url = img.dataset.originalSrc;
+            const separateur = url.includes('?') ? '&' : '?';
+            img.src = `${url}${separateur}retry=${img.dataset.retry}`;
+          }, delai);
+        },
+        true,
+      );
+    </script>
   </head>
   <body>
     <header>
@@ -29,13 +71,17 @@
       <section class="dashboard">
         <nav>
           <ul>
-            <li><a href="../index.html">Dashborad</a></li>
-            <li><a href="pages/users.html">Users</a></li>
-            <li><a href="">Orders</a></li>
-            <li><a href="">Income</a></li>
-            <li><a href="">Products</a></li>
+            <li><a href="../index.html">Dashboard</a></li>
+            <li><a href="./users.html">Users</a></li>
+            <li><a href="./orders.html" aria-current="page">Orders</a></li>
+            <li><a href="./income.html">Income</a></li>
+            <li><a href="./product.html">Products</a></li>
           </ul>
         </nav>
+      </section>
+
+      <section class="resume">
+        <h1>Orders</h1>
       </section>
     </main>
   </body>

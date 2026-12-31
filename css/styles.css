@@ -73,6 +73,7 @@ header {
   height: auto;
 }
 
+
 /* Main */
 
 main {
@@ -93,6 +94,11 @@ main {
 
 .dashboard > nav > ul > li {
   list-style: none;
+}
+
+.dashboard > nav hr {
+  width: 95%;
+  background-color: var(--sidebar-color); 
 }
 
 .dashboard > nav > ul {

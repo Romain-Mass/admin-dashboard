@@ -73,7 +73,6 @@ header {
   height: auto;
 }
 
-
 /* Main */
 
 main {
@@ -98,7 +97,7 @@ main {
 
 .dashboard > nav hr {
   width: 95%;
-  background-color: var(--sidebar-color); 
+  background-color: var(--sidebar-color);
 }
 
 .dashboard > nav > ul {
@@ -135,6 +134,43 @@ main {
 .card:hover {
   box-shadow: var(--hover-shadow);
   transition: var(--transition);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background-color: var(--white-color);
+  box-shadow: var(--card-shadow);
+  border-radius: var(--medium-radius);
+  overflow: hidden;
+}
+
+table > tbody > tr {
+  border-bottom: 1px solid var(--border-color);
+}
+
+th,
+td {
+  padding: var(--medium-space);
+  text-align: left;
+}
+
+table > tbody > tr > th {
+  border-right: 1px solid var(--border-color);
+}
+
+table > tbody > tr > td {
+  border-right: 1px solid var(--border-color);
+}
+
+thead {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
 }
 
 /* trends income */
